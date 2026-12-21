@@ -32,12 +32,16 @@ def load_todos():
 
 
 def save_todos(todos):
-    """Save the list of todos to TODO_FILE."""
+    """Save the list of todos to TODO_FILE.
+
+    Exits with status 1 if the file cannot be written.
+    """
     try:
         with open(TODO_FILE, "w", encoding="utf-8") as f:
             json.dump(todos, f, indent=2)
     except OSError as e:
         print(f"Error: Unable to write to {TODO_FILE}: {e}", file=sys.stderr)
+        sys.exit(1)
 
 
 def add_task(task):
@@ -62,7 +66,10 @@ def list_tasks():
 
 
 def complete_task(task_id):
-    """Mark the task with the given ID as done."""
+    """Mark the task with the given ID as done.
+
+    Exits with status 1 if the task ID is not found.
+    """
     todos = load_todos()
     for item in todos:
         if item.get("id") == task_id:
@@ -74,6 +81,7 @@ def complete_task(task_id):
                 print(f"Task [{task_id}] marked as completed.")
             return
     print(f"Error: No task with ID {task_id} found.", file=sys.stderr)
+    sys.exit(1)
 
 
 def main():
